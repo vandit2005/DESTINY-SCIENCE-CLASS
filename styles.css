@@ -1,0 +1,48 @@
+:root {
+    --font-inter: 'Inter', sans-serif;
+}
+body {
+    font-family: var(--font-inter);
+}
+/* Styles for page transitions and layout */
+.page-transition {
+    transition: transform 0.3s ease-in-out, opacity 0.3s ease-in-out;
+    transform: translateX(0);
+}
+.page-hidden {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    opacity: 0;
+    transform: translateX(100%);
+    pointer-events: none;
+}
+.stage-container {
+    transition: opacity 0.3s ease-in-out;
+}
+.hidden-stage {
+    display: none;
+}
+/* Details/Summary styling for the report view */
+details[open] summary:after {
+    transform: rotate(180deg);
+}
+summary {
+    cursor: pointer;
+    user-select: none;
+    list-style: none;
+    position: relative;
+    padding-right: 2rem;
+}
+summary::-webkit-details-marker {
+    display: none;
+}
+summary:after {
+    content: '▼';
+    position: absolute;
+    right: 0;
+    font-size: 0.75rem;
+    line-height: 1.5rem;
+    transition: transform 0.2s;
+}

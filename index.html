@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DESTINY - Marks Manager (Local)</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="bg-gray-100 font-sans min-h-screen flex flex-col p-4 md:p-8" onload="loadAndRenderData()">
+
+    <div id="loading-overlay" class="fixed inset-0 bg-white bg-opacity-95 flex items-center justify-center z-50">
+        <div class="text-center p-8 bg-white rounded-xl shadow-2xl">
+            <p id="loading-message" class="text-xl font-semibold text-indigo-600">Loading Local Data...</p>
+            <p class="text-sm text-gray-500 mt-2">Ready to use!</p>
+        </div>
+    </div>
+
+    <div id="app-container" class="hidden flex-grow max-w-2xl w-full mx-auto">
+        <header class="bg-indigo-700 text-white p-4 rounded-t-xl shadow-lg mb-4">
+            <h1 class="text-3xl font-extrabold text-center tracking-wider">DESTINY</h1>
+            <p class="text-xs text-center opacity-80">SCIENCE CLASS Marks Manager (Local Data)</p>
+        </header>
+
+        <main class="bg-white p-6 rounded-b-xl shadow-xl flex-grow relative overflow-hidden">
+            
+            <div id="home-page" class="page-transition">
+                <h2 class="text-xl font-bold mb-6 text-gray-800">Home Menu</h2>
+                <div class="grid grid-cols-1 gap-4">
+                    <button onclick="changePage('add-student-page')" class="flex items-center justify-center p-4 bg-green-500 hover:bg-green-600 text-white font-semibold rounded-xl shadow-md transition duration-300 transform hover:scale-[1.02]">
+                        <svg class="w-6 h-6 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z"></path></svg>
+                        Add New Student
+                    </button>
+                    <button onclick="changePage('edit-list-page')" class="flex items-center justify-center p-4 bg-blue-500 hover:bg-blue-600 text-white font-semibold rounded-xl shadow-md transition duration-300 transform hover:scale-[1.02]">
+                           <svg class="w-6 h-6 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path></svg>
+                        Edit Student Detail
+                    </button>
+                    <button onclick="changePage('test-marks-workflow')" class="flex items-center justify-center p-4 bg-yellow-500 hover:bg-yellow-600 text-white font-semibold rounded-xl shadow-md transition duration-300 transform hover:scale-[1.02]">
+                        <svg class="w-6 h-6 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                        Enter New Test Marks
+                    </button>
+                    <button onclick="changePage('send-report-list-page')" class="flex items-center justify-center p-4 bg-red-500 hover:bg-red-600 text-white font-semibold rounded-xl shadow-md transition duration-300 transform hover:scale-[1.02]">
+                        <svg class="w-6 h-6 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"></path></svg>
+                        Send Latest Result (WhatsApp)
+                    </button>
+                    <button onclick="changePage('full-report-page')" class="flex items-center justify-center p-4 bg-indigo-500 hover:bg-indigo-600 text-white font-semibold rounded-xl shadow-md transition duration-300 transform hover:scale-[1.02]">
+                        <svg class="w-6 h-6 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"></path></svg>
+                        View All Marks History
+                    </button>
+                </div>
+                <div class="mt-6 p-3 bg-red-50 rounded-lg text-sm text-gray-600">
+                    <p class="font-bold text-red-700">Storage Notice:</p>
+                    <p class="mt-1">All data is saved locally on this device only. Clearing your browser data or switching devices will delete your records.</p>
+                </div>
+            </div>
+
+            <div id="add-student-page" class="page-transition page-hidden">
+                <h2 class="text-xl font-bold mb-6 text-gray-800">Add New Student</h2>
+                <form id="add-student-form">
+                    <input type="hidden" id="student-id-to-edit" value="">
+                    <div class="mb-4">
+                        <label for="name" class="block text-gray-700 font-medium mb-1">Student Name (Required)</label>
+                        <input type="text" id="name" required class="w-full p-2 border border-gray-300 rounded-lg focus:ring-indigo-500 focus:border-indigo-500">
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-4 mb-4">
+                        <div>
+                            <label for="std" class="block text-gray-700 font-medium mb-1">Standard (Std)</label>
+                            <select id="std" required onchange="toggleGroupInput(this.value)" class="w-full p-2 border border-gray-300 rounded-lg focus:ring-indigo-500 focus:border-indigo-500">
+                                <option value="">Select Std</option>
+                                <option value="9">Std 9</option>
+                                <option value="10">Std 10</option>
+                                <option value="11">Std 11</option>
+                                <option value="12">Std 12</option>
+                            </select>
+                        </div>
+                        <div id="group-container">
+                            <label for="group" class="block text-gray-700 font-medium mb-1">Group (A/B)</label>
+                            <select id="group" class="w-full p-2 border border-gray-300 rounded-lg focus:ring-indigo-500 focus:border-indigo-500">
+                                <option value="">Select Group</option>
+                                <option value="A">Group A (Maths)</option>
+                                <option value="B">Group B (Biology)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label for="mobile1" class="block text-gray-700 font-medium mb-1">Mobile No 1 (Required - for WhatsApp)</label>
+                        <input type="tel" id="mobile1" required pattern="[0-9]{10,12}" title="Enter a valid 10-12 digit mobile number" class="w-full p-2 border border-gray-300 rounded-lg focus:ring-indigo-500 focus:border-indigo-500">
+                    </div>
+                    <div class="mb-6">
+                        <label for="mobile2" class="block text-gray-700 font-medium mb-1">Mobile No 2 (Optional)</label>
+                        <input type="tel" id="mobile2" pattern="[0-9]{10,12}" title="Enter a valid 10-12 digit mobile number" class="w-full p-2 border border-gray-300 rounded-lg focus:ring-indigo-500 focus:border-indigo-500">
+                    </div>
+
+                    <button type="submit" class="w-full p-3 bg-indigo-600 text-white font-bold rounded-xl shadow-lg hover:bg-indigo-700 transition duration-300">
+                        <span id="add-student-button-text">Add Student</span>
+                    </button>
+                </form>
+
+                <button onclick="changePage('home-page')" class="mt-4 w-full p-2 bg-gray-200 text-gray-700 font-semibold rounded-xl hover:bg-gray-300 transition duration-300">
+                    &larr; Back to Menu
+                </button>
+            </div>
+
+            <div id="edit-list-page" class="page-transition page-hidden">
+                <h2 class="text-xl font-bold mb-4 text-gray-800">Edit / Delete Students</h2>
+                <div id="student-list-container" class="space-y-3 max-h-96 overflow-y-auto p-2 border rounded-lg">
+                    <p class="text-center text-gray-500">Loading student list...</p>
+                </div>
+                <button onclick="changePage('home-page')" class="mt-4 w-full p-2 bg-gray-200 text-gray-700 font-semibold rounded-xl hover:bg-gray-300 transition duration-300">
+                    &larr; Back to Menu
+                </button>
+            </div>
+            
+            <div id="test-marks-workflow" class="page-transition page-hidden">
+                <h2 class="text-xl font-bold mb-6 text-gray-800">Enter New Test Marks</h2>
+                
+                <div id="test-context-setup" class="stage-container">
+                    <p class="mb-4 text-gray-600">First, define the details for this test batch (Std, Date, Subject, Total Marks).</p>
+                    <form id="test-context-form">
+                        <div class="grid grid-cols-2 gap-4 mb-4">
+                            <div>
+                                <label for="context-std" class="block text-gray-700 font-medium mb-1">Standard (Std)</label>
+                                <select id="context-std" required onchange="contextToggleGroupInput(this.value); renderSubjectSelector(this.value, document.getElementById('context-group').value, 'context-subject')" class="w-full p-2 border border-gray-300 rounded-lg focus:ring-indigo-500 focus:border-indigo-500">
+                                    <option value="">Select Std</option>
+                                    <option value="9">Std 9</option>
+                                    <option value="10">Std 10</option>
+                                    <option value="11">Std 11</option>
+                                    <option value="12">Std 12</option>
+                                </select>
+                            </div>
+                            <div id="context-group-container" class="hidden">
+                                <label for="context-group" class="block text-gray-700 font-medium mb-1">Group (A/B)</label>
+                                <select id="context-group" onchange="renderSubjectSelector(document.getElementById('context-std').value, this.value, 'context-subject')" class="w-full p-2 border border-gray-300 rounded-lg focus:ring-indigo-500 focus:border-indigo-500">
+                                    <option value="">Select Group</option>
+                                    <option value="A">Group A (Maths)</option>
+                                    <option value="B">Group B (Biology)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-4 mb-4">
+                            <div>
+                                <label for="context-subject" class="block text-gray-700 font-medium mb-1">Subject</label>
+                                <select id="context-subject" required class="w-full p-2 border border-gray-300 rounded-lg focus:ring-indigo-500 focus:border-indigo-500" disabled>
+                                    <option value="">Select Subject</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="context-date" class="block text-gray-700 font-medium mb-1">Test Date</label>
+                                <input type="date" id="context-date" required value="" class="w-full p-2 border border-gray-300 rounded-lg focus:ring-indigo-500 focus:border-indigo-500">
+                            </div>
+                        </div>
+
+                        <div class="mb-6">
+                            <label for="context-total" class="block text-gray-700 font-medium mb-1">Total Test Marks</label>
+                            <input type="number" id="context-total" required min="1" class="w-full p-2 border border-gray-300 rounded-lg focus:ring-indigo-500 focus:border-indigo-500">
+                        </div>
+
+                        <button type="submit" class="w-full p-3 bg-yellow-600 text-white font-bold rounded-xl shadow-lg hover:bg-yellow-700 transition duration-300">
+                            Start Batch Marks Entry &rarr;
+                        </button>
+                    </form>
+                </div>
+
+                <div id="marks-batch-entry" class="stage-container hidden-stage">
+                    <div id="context-summary" class="p-3 mb-4 bg-indigo-100 border-l-4 border-indigo-500 rounded-lg text-sm text-gray-800">
+                        </div>
+
+                    <form id="batch-marks-form">
+                        <div class="mb-4">
+                            <label for="batch-entry-student-id" class="block text-gray-700 font-medium mb-1">Select Student</label>
+                            <select id="batch-entry-student-id" required class="w-full p-3 border border-gray-300 rounded-lg focus:ring-indigo-500 focus:border-indigo-500 text-base">
+                                <option value="">Select Student</option>
+                            </select>
+                        </div>
+                        
+                        <div class="grid grid-cols-2 gap-4 mb-6">
+                            <div class="col-span-2">
+                                <label class="block text-gray-700 font-medium mb-1">Result</label>
+                                <div class="flex flex-col sm:flex-row sm:space-x-4">
+                                    <label class="flex items-center text-sm text-gray-600 mb-1 sm:mb-0">
+                                        <input type="radio" name="result-type" value="achieved" checked onclick="toggleMarksInput(true)" class="text-indigo-600 focus:ring-indigo-500">
+                                        <span class="ml-2 font-medium">Marks Achieved:</span>
+                                    </label>
+                                    <label class="flex items-center text-sm text-gray-600">
+                                        <input type="radio" name="result-type" value="absent" onclick="toggleMarksInput(false)" class="text-red-600 focus:ring-red-500">
+                                        <span class="ml-2 font-medium">Absent (A)</span>
+                                    </label>
+                                </div>
+                                <input type="number" id="batch-entry-achieved" required min="0" class="w-full p-2 mt-2 border border-gray-300 rounded-lg focus:ring-indigo-500 focus:border-indigo-500">
+                            </div>
+                        </div>
+
+                        <button type="submit" class="w-full p-3 mb-3 bg-green-600 text-white font-bold rounded-xl shadow-lg hover:bg-green-700 transition duration-300">
+                            Save Marks for Selected Student
+                        </button>
+                    </form>
+
+                    <button id="finish-batch-button" onclick="finishBatchAndSendReports()" class="w-full p-3 mb-3 bg-red-600 text-white font-bold rounded-xl shadow-lg hover:bg-red-700 transition duration-300 hidden">
+                        Finish Marks Entry & Send Reports Now
+                    </button>
+                    
+                    <button onclick="resetTestContext()" class="w-full p-2 bg-gray-500 text-white font-semibold rounded-xl hover:bg-gray-600 transition duration-300">
+                        &larr; Change Test Context
+                    </button>
+                </div>
+
+                <button onclick="changePage('home-page')" class="mt-4 w-full p-2 bg-gray-200 text-gray-700 font-semibold rounded-xl hover:bg-gray-300 transition duration-300">
+                    &larr; Back to Menu
+                </button>
+            </div>
+            
+            <div id="send-report-list-page" class="page-transition page-hidden">
+                <h2 class="text-xl font-bold mb-4 text-gray-800">Send Latest Result via WhatsApp</h2>
+                <p class="text-sm text-gray-600 mb-4">Tap on a student to open WhatsApp with their *latest* test result pre-filled.</p>
+                <div id="report-student-list-container" class="space-y-3 max-h-96 overflow-y-auto p-2 border rounded-lg">
+                    <p class="text-center text-gray-500">Loading student list...</p>
+                </div>
+                <button onclick="changePage('home-page')" class="mt-4 w-full p-2 bg-gray-200 text-gray-700 font-semibold rounded-xl hover:bg-gray-300 transition duration-300">
+                    &larr; Back to Menu
+                </button>
+            </div>
+            
+            <div id="full-report-page" class="page-transition page-hidden">
+                <h2 class="text-xl font-bold mb-4 text-gray-800">All Marks History</h2>
+                <p class="text-sm text-gray-600 mb-4">Click on a student's card to view their complete test history (sorted newest to oldest).</p>
+                <div id="full-report-container" class="space-y-4 max-h-96 overflow-y-auto p-2 border rounded-lg bg-gray-50">
+                    <p class="text-center text-gray-500 p-4">Loading full marks report...</p>
+                </div>
+                <button onclick="changePage('home-page')" class="mt-4 w-full p-2 bg-gray-200 text-gray-700 font-semibold rounded-xl hover:bg-gray-300 transition duration-300">
+                    &larr; Back to Menu
+                </button>
+            </div>
+
+            <div id="modal-overlay" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-40 p-4" onclick="closeModal()">
+                <div id="custom-modal" class="bg-white p-6 rounded-xl shadow-2xl w-full max-w-lg md:max-w-xl transform transition-all duration-300" onclick="event.stopPropagation()">
+                    <h3 id="modal-title" class="text-lg font-bold mb-3 text-gray-800">Confirmation</h3>
+                    <div id="modal-message" class="text-gray-600 mb-6 max-h-[70vh] overflow-y-auto">Are you sure?</div>
+                    <div id="modal-actions" class="flex justify-end space-x-3">
+                        <button onclick="closeModal()" class="py-2 px-4 bg-gray-300 rounded-lg hover:bg-gray-400 font-medium">Cancel</button>
+                        <button id="modal-confirm-button" class="py-2 px-4 bg-red-600 text-white rounded-lg hover:bg-red-700 font-medium">Confirm</button>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
